@@ -178,6 +178,8 @@ project-local venv. R is not installed.
 
 ## 3. Step 0 scope (this run)
 
+**0a — audit on the canonical tables (done first, retained as before/after evidence).**
+
 1. Load both tables, compare schemas, match on `nfl_id` (+ `draft_year` sanity).
 2. Count Combine DBs, matched, unmatched — and the reason for each unmatched one.
 3. Confirm pipeline and parameters from code/config/manifests:
@@ -196,6 +198,28 @@ project-local venv. R is not installed.
 
 No Combine–game association is computed. `metrics.md` is not written until the §4
 question is answered (or the 24-hour default applies at Step 1).
+
+**0b — Conor's ruling applied (2026-12-02 21:46: "Ok go with 3").**
+
+- Both settings use a **2.0 yd/s** floor. The game table is unchanged.
+- The Combine turns are re-detected at 2.0 with every other parameter at its
+  committed value (`savgol_g9_p3`, 30°, 0.5 s, `speed_maxima` segmentation, same
+  bands), using a project-local config copy in which **only**
+  `detector.speed_floor_combine` changes 2.5 → 2.0. The BDB27 tree and its
+  `config.yaml` are never edited.
+- Full 64-column turn table → `derived/combine_turns_floor2.0.parquet`; the 2.5
+  control pass is retained as `derived/combine_turns_floor2.5_control.parquet`.
+- Verification: the 2.5 control must reproduce the canonical 1,179 / 26 / 237 /
+  159 / 499 / 128 / 130 exactly; the 2.0 pass must reproduce D190's 1,463 / 32
+  (2.19%) / 684 (46.75%) / 122 players. Any miss → stop, report the discrepancy,
+  adjust nothing.
+- The revised `results/00_audit.md` states the ruling, the before/after
+  (1,179 → 1,463 turns; 26 → 32 in 30–60; 2.21% → 2.19% of own turns), and puts
+  the headline band table on the 2.0 Combine set. The 2.5 numbers stay as an
+  audit before/after row.
+- Then Step 1: `metrics.md` on the 2.0 table, including the C1 (3-cone, ~24 DBs)
+  and C2 (shuttle, ~28 DBs) coverage limits and the resulting N. STOP before
+  Step 2.
 
 ### Step 0 acceptance checks
 
@@ -221,6 +245,12 @@ question is answered (or the 24-hour default applies at Step 1).
 - [ ] Aggregates only in the audit; no raw rows pasted.
 - [ ] Output is deterministic (sorted, fixed formatting, no timestamps that vary
       between runs beyond a run stamp).
+- [ ] 0b control reproduced the canonical 2.5 counts exactly, and the 2.0 pass
+      reproduced D190's counts exactly; both stated reproduced/not-reproduced.
+- [ ] `derived/combine_turns_floor2.0.parquet` has the full canonical 64-column
+      schema (set equality asserted), one row per detected DB turn.
+- [ ] `metrics.md` exists before any Step 2 association, defines every metric and
+      model, and states the coverage N for C1/C2/C3/C4.
 
 ### Step 0 STOP conditions
 
@@ -232,7 +262,15 @@ question is answered (or the 24-hour default applies at Step 1).
 
 ---
 
-## 4. Open question raised by Step 0 (do not resolve in code)
+## 4. Step 0 question — resolved by Conor (2026-12-02 21:46)
+
+**Ruling (verbatim: "Ok go with 3"):** both settings at **2.0 yd/s**. Game side
+unchanged; Combine side re-detected at 2.0. This is explicit authorisation to
+re-derive the Combine turns, so the "don't re-derive without asking" clause is
+satisfied. The implementation is §3 0b.
+
+The evidence that forced the question is retained below and in
+`results/00_audit.md` (before/after table).
 
 Conor's stated definition says **speed > 2.5 yd/s at entry and at exit**. The
 entrant's implementation is setting-specific, by design (decision D127,
@@ -256,10 +294,10 @@ PM-verified counts (2026-12-02):
   `aeb483c` game) but `turns.py` and `kinematics.py` are unchanged between them;
   only `config.yaml` differs, and the speed-floor values are unchanged.
 
-The audit records this as a question, not a defect: which definition does Conor
-want for Steps 1–6 — (a) the stated 2.5/2.5, with the game-side analysis filtered
-to ≥ 2.5, (b) the entrant's documented 2.5/2.0 asymmetry, or (c) 2.5/2.0 as primary
-with a pre-declared ≥ 2.5 robustness cut? No code chooses for him.
+The audit records this as a resolved definition change, not a defect. Headline
+shares are now stated on the 2.0 Combine set (32 / 1,463 = 2.19%) against the
+unchanged game set (7,777 / 58,664 = 13.26%), a 6.06× ratio. The 2.5 Combine
+numbers (26 / 1,179 = 2.21%) remain in the before/after table as audit evidence.
 
 ---
 
