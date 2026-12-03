@@ -298,3 +298,23 @@ its CI and N; a null is a result.
    drill metric; that substitute would be exploratory and defined before Step 2.
 4. **G4 censoring:** confirm median over observed regain, with exhaustion share
    reported, and no imputation. (G3 is dropped; no decision needed.)
+
+---
+
+## 8. Resolution block (Conor, 2026-12-03 07:52 GMT)
+
+Conor answered the four decisions in §7 with, verbatim:
+
+> "1, CB/S, keep, yes"
+
+1. **Positive control** = option 1: run it on the machine that holds the full
+   game tracking (Conor's laptop), with the specified 95th/99th percentile over
+   in-play frames. No sample, proxy or drop.
+2. **Position term** = CB/S primary, with the five roster-position `DB` players
+   set missing for `pos`; the 3-level CB/S/DB model is exploratory only.
+3. **C1/C2** = keep the task's definitions despite N = 22 / 26; H1 and H2 are
+   reported as descriptive, not as tests.
+4. **G4** = median over observed regain, no imputation, exhaustion share
+   reported. G3 remains dropped.
+
+No Step 1 definition above is changed by this block.
