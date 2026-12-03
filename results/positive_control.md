@@ -41,8 +41,10 @@ Place `game_tracking_2023.csv`, `game_tracking_2024.csv` and `game_tracking_2025
 
 ## Laptop instructions
 
-Open `notebooks/02_positive_control_laptop.ipynb` and Run All. It reads `derived/combine_top_speed.csv` and `derived/player_match_floor2.0.csv`, locates the full tracking with the printed candidate list, computes per-player in-play p95/p99 speed, correlates with C4 top speed, writes `results/positive_control_laptop.md` and `figures/positive_control.png`, and prints the STOP rule.
+Open `notebooks/02_positive_control_laptop.ipynb` and Run All. It reads `derived/combine_top_speed.csv` and `derived/player_match_floor2.0.csv`, locates the full tracking with the printed candidate list, computes per-player in-play p95/p99 speed, correlates with C4 top speed, writes `results/positive_control_laptop.md` and `figures/positive_control.png`, and prints r/CI/N as descriptive output (reported, not gated).
 
-## STOP rule
+## Interpretation (ruling 2026-12-03)
 
-If r < ~0.3 or r < 0 at p95 or p99, STOP the project at Step 2: report the value and do not start Step 3.
+Conor ruling 2026-12-03: "Remove any arbitrary limits that stops it from running."
+
+The positive control is reported, not gated: `r`, its bootstrap CI and `N` are printed with the 0.3 bar as a descriptive reference (and `r - 0.3`), but no value of `r` halts any cell, script or the project.

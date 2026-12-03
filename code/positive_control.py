@@ -178,7 +178,20 @@ def game_top_speed(
     """
     player_ids = {int(p) for p in player_ids}
     if not player_ids:
-        raise ValueError("game_top_speed: player_ids is empty")
+        # An empty input list is not a statistic: report an empty, well-formed
+        # result rather than raising or scanning anything.
+        return {
+            "p95": {}, "p99": {},
+            "smoothed_p95": {}, "smoothed_p99": {},
+            "frames": {},
+            "players_found": 0,
+            "players_requested": 0,
+            "plays": 0,
+            "no_snap_marker": 0,
+            "no_terminal_marker": 0,
+            "median_frames_per_player": 0.0,
+            "smoothed": bool(smoothed),
+        }
 
     markers = _play_markers(paths, chunksize)
     play_times = _markers_frame(markers)
@@ -317,8 +330,9 @@ def positive_control(
 
     ``game_speed`` may be the dict returned by :func:`game_top_speed` (with
     ``p95``/``p99`` maps) or a DataFrame indexed by ``nfl_id`` with those
-    columns. Returns one result per percentile plus the STOP verdict: ``weak``
-    when r < 0.3 or r < 0.
+    columns. Returns one result per percentile plus the seed. Every value is
+    reported, not gated: the pre-specified 0.3 bar is printed alongside ``r``
+    and ``r - 0.3`` for context only (Conor ruling 2026-12-03).
     """
     if isinstance(combine_top_speed, pd.Series):
         combine = {int(k): float(v) for k, v in combine_top_speed.items()}
@@ -344,13 +358,12 @@ def positive_control(
             "n_players": int(len(ids)),
             "reps": int(reps), "seed": seed + offset,
             "n_estimable_reps": ci["estimable"],
-            "weak": bool(not np.isfinite(r) or r < 0.3 or r < 0.0),
+            "reference_bar": 0.3,
+            "r_minus_bar": (float(r) - 0.3) if np.isfinite(r) else None,
+            "label": "reported, not gated; pre-specified 0.3 bar shown for context",
         }
 
-    results["verdict"] = (
-        "STOP: weak positive control (r < 0.3 or negative)"
-        if any(results[k]["weak"] for k in ("p95", "p99"))
-        else "PASS: positive control consistent (r >= 0.3)"
-    )
+    results["reference_bar"] = 0.3
+    results["note"] = "Positive control is reported, not gated (Conor ruling 2026-12-03)."
     results["seed"] = seed
     return results

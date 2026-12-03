@@ -166,7 +166,7 @@ def load_and_check() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, int]:
         "match_in_game": int(match["in_game"].astype(bool).sum()),
         "tracking_rows": int(n_tracking),
     }
-    say("Input counts (printed before any assertion):")
+    say("Input counts:")
     for k, v in counts.items():
         say(f"  {k:22s} {v:,}")
 
@@ -177,7 +177,11 @@ def load_and_check() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, int]:
     }
     bad = {k: (counts[k], expected[k]) for k in expected if counts[k] != expected[k]}
     if bad:
-        raise RuntimeError(f"counts do not reconcile (got, expected): {bad}")
+        for k, (got, exp) in bad.items():
+            say(f"  {k}: got {got:,}, expected {exp:,}")
+        say("counts differ from the Step 0-2 reference; reported, not gated — continuing")
+    else:
+        say("counts reconcile to the Step 0-2 reference.")
 
     for p in (COMBINE_TURNS, GAME_TURNS, COMBINE_TRACKING, MATCH):
         say(f"  sha256 {p.name}: {sha256(p)}")
@@ -900,12 +904,18 @@ def write_positive_control_md(attempts: pd.DataFrame, c4: pd.DataFrame) -> None:
                  "with the printed candidate list, computes per-player in-play "
                  "p95/p99 speed, correlates with C4 top speed, writes "
                  "`results/positive_control_laptop.md` and "
-                 "`figures/positive_control.png`, and prints the STOP rule.")
+                 "`figures/positive_control.png`, and prints r/CI/N as "
+                 "descriptive output (reported, not gated).")
     lines.append("")
-    lines.append("## STOP rule")
+    lines.append("## Interpretation (ruling 2026-12-03)")
     lines.append("")
-    lines.append("If r < ~0.3 or r < 0 at p95 or p99, STOP the project at Step 2: "
-                 "report the value and do not start Step 3.")
+    lines.append('Conor ruling 2026-12-03: "Remove any arbitrary limits that '
+                 'stops it from running."')
+    lines.append("")
+    lines.append("The positive control is reported, not gated: `r`, its bootstrap "
+                 "CI and `N` are printed with the 0.3 bar as a descriptive "
+                 "reference (and `r - 0.3`), but no value of `r` halts any cell, "
+                 "script or the project.")
     lines.append("")
     (RESULTS / "positive_control.md").write_text("\n".join(lines), encoding="utf-8")
 
