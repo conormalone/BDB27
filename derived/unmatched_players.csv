@@ -1,0 +1,8 @@
+nfl_id,display_name,draft_year,roster_position,position_player,in_game,player_play_games,reason
+57253,Sione Vaki,2024,RB,DB-ambiguous,False,13,changed position; no DB turns
+57272,Jaylon Carlies,2024,MLB,DB-ambiguous,False,13,changed position; no DB turns
+57362,James Williams,2024,ILB,DB-ambiguous,False,14,changed position; no DB turns
+58293,Caleb Ransaw,2025,FS,S,False,0,no player_play rows; no game tracking
+58374,Zah Frazier,2025,CB,CB,False,0,no player_play rows; no game tracking
+58417,Robert Longerbeam,2025,CB,CB,False,0,no player_play rows; no game tracking
+59000,Malik Verdon,2025,ILB,DB-ambiguous,False,0,changed position; no DB turns

@@ -1,0 +1,13 @@
+config: /home/conormalone/.openclaw/workspace/BDB27/config.yaml sha256=edaf16d6d250d363386036c77c148fc6c6599cc3c9dfc2bad733aad92148f733
+config copy: /home/conormalone/bdb27-link/config/config_floor2.0.yaml sha256=f877f87fe9ee095a276295a893c1616cf3f262bec8c975c593d96fceba6fc649
+seed=20270106 bands=[30.0, 60.0, 90.0, 120.0, 150.0, 180.0]
+combine tracking cache: 463,189 rows; 431,094 PLAYER frames; 0 duplicate frames dropped
+control pass at 2.5 yd/s
+floor 2.5: 6310 attempts, 1432 DB attempts, 1179 DB turns (1179 valid)
+control reproduced: total 1179, bands {'30-60': 26, '60-90': 237, '90-120': 159, '120-150': 499, '150-180': 128, '>180': 130}, players 122
+test pass at 2.0 yd/s
+floor 2.0: 6310 attempts, 1432 DB attempts, 1463 DB turns (1463 valid)
+2.0 reproduced: total 1463, bands {'30-60': 32, '60-90': 281, '90-120': 188, '120-150': 684, '150-180': 140, '>180': 138}, players 122, key match 1463/1463
+game: 58664 valid turns, 115 players
+wrote /home/conormalone/bdb27-link/results/floor2_rebuild_checks.md
+done

@@ -2,6 +2,11 @@
 data/*
 !data/.gitkeep
 
+# generated analysis outputs (link work)
+outputs/
+derived/*.parquet
+results/logs/*.tmp
+
 # generated figures and tables
 figures/
 
