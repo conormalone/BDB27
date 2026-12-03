@@ -1,0 +1,34 @@
+Step 3 - primary game metric selection (reliability only)
+input : /home/conormalone/.openclaw/workspace/BDB27/results/reliability.csv
+criterion: scope=game split=player_game_random estimator in ['split_half_sb', 'degenerate']
+
+TABLE (reliability at 6 dp; NA = not estimable)
+   metric          A          B          C          D     pooled       mean         nb     status
+       G1  -0.109025  -0.048455   0.456953   0.349417         NA   0.162222          4    primary
+       G2  -0.322898  -0.235365   0.309412   0.398491         NA   0.037410          4    primary
+       G3         NA         NA         NA         NA         NA         NA          0    dropped
+       G4         NA         NA         NA         NA         NA         NA          0  degenerate
+       G5         NA         NA         NA         NA   0.512116   0.512116          1    primary
+
+PER-CANDIDATE DENOMINATORS
+  G1: A: n_players 95/115, n_turns 7685; B: n_players 104/115, n_turns 13019; C: n_players 105/115, n_turns 12961; D: n_players 108/115, n_turns 19541 | n_players_total 115 | n_bands_used 4 | mean 0.162222
+  G2: A: n_players 95/115, n_turns 5157; B: n_players 104/115, n_turns 8831; C: n_players 105/115, n_turns 9839; D: n_players 108/115, n_turns 14448 | n_players_total 115 | n_bands_used 4 | mean 0.037410
+  G3: no reliability rows - dropped in Step 1 (missing input); n_players/n_turns not applicable
+  G4: A: n_players 95/115, n_turns 4800; B: n_players 104/115, n_turns 9294; C: n_players 105/115, n_turns 8373; D: n_players 108/115, n_turns 12516 | n_players_total 115 | n_bands_used 0 | mean NA
+  G5: no per-band rows | n_players_total 115 | n_bands_used 1 | mean 0.512116 | pooled-only metric (no band rows)
+
+RANKED ESTIMABLE LIST (G2-G5, mean split-half reliability)
+  1. G5: mean 0.512116 (n_bands_used 1)
+  2. G2: mean 0.037410 (n_bands_used 4)
+
+SELECTED PAIR: G5, G2  (n estimable G2-G5 = 2 of 4)
+
+CAVEAT: pair forced by estimability, not by reliability evidence (2 of 4 candidates in G2-G5 had an estimable mean).
+
+G4 DEGENERACY NOTES (verbatim from results/reliability.csv)
+  band A: analysis sample N=95; zero between-player variance; 95/95 analysis players (100.0%) have G4 == 0.0 s (distinct values 1); reliability not estimable (zero between-player variance); n_repeats=200 (none estimable); band drops (>=10 rule): 18 of 113; G4 turn-level ICC row is descriptive only
+  band B: analysis sample N=104; zero between-player variance; 104/104 analysis players (100.0%) have G4 == 0.0 s (distinct values 1); reliability not estimable (zero between-player variance); n_repeats=200 (none estimable); band drops (>=10 rule): 11 of 115; G4 turn-level ICC row is descriptive only
+  band C: analysis sample N=105; zero between-player variance; 105/105 analysis players (100.0%) have G4 == 0.0 s (distinct values 1); reliability not estimable (zero between-player variance); n_repeats=200 (none estimable); band drops (>=10 rule): 10 of 115; G4 turn-level ICC row is descriptive only
+  band D: analysis sample N=108; zero between-player variance; 108/108 analysis players (100.0%) have G4 == 0.0 s (distinct values 1); reliability not estimable (zero between-player variance); n_repeats=200 (none estimable); band drops (>=10 rule): 7 of 115; G4 turn-level ICC row is descriptive only
+
+Rows written: 5 (G1-G5) -> /home/conormalone/.openclaw/workspace/BDB27/results/step3_primary_metrics.csv
