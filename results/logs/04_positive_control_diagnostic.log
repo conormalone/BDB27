@@ -1,0 +1,57 @@
+========================================================================
+Positive-control 40-yard-time diagnostic (Step 2)
+========================================================================
+Game-tracking paths tried (in order):
+  - /mnt/project_data/conor_downloads/bdb27/game_tracking_2023_sample.csv  [FOUND]
+  - /home/conormalone/.openclaw/workspace/BDB27/data/game_tracking_2023.csv  [absent]
+  - /home/conormalone/.openclaw/workspace/BDB27/data/game_tracking_2024.csv  [absent]
+  - /home/conormalone/.openclaw/workspace/BDB27/data/game_tracking_2025.csv  [absent]
+  - /home/conormalone/.openclaw/workspace/BDB27/data/raw/game_tracking_2023.csv  [absent]
+  - /home/conormalone/.openclaw/workspace/BDB27/data/raw/game_tracking_2024.csv  [absent]
+  - /home/conormalone/.openclaw/workspace/BDB27/data/raw/game_tracking_2025.csv  [absent]
+  - /home/conormalone/Downloads/game_tracking_2023.csv  [absent]
+  - /home/conormalone/Downloads/game_tracking_2024.csv  [absent]
+  - /home/conormalone/Downloads/game_tracking_2025.csv  [absent]
+  - /mnt/project_data/conor_downloads/bdb27/game_tracking_2023.csv  [absent]
+  - /mnt/project_data/conor_downloads/bdb27/game_tracking_2024.csv  [absent]
+  - /mnt/project_data/conor_downloads/bdb27/game_tracking_2025.csv  [absent]
+  - /mnt/project_data/conor_downloads/bdb27_interim/full_run_20261111/game_tracking_2023.csv  [absent]
+  - /mnt/project_data/conor_downloads/bdb27_interim/full_run_20261111/game_tracking_2024.csv  [absent]
+  - /mnt/project_data/conor_downloads/bdb27_interim/full_run_20261111/game_tracking_2025.csv  [absent]
+
+Using:
+  - /mnt/project_data/conor_downloads/bdb27/game_tracking_2023_sample.csv  (93,739,461 bytes)
+
+player_match_floor2.0.csv: 122 rows; in_game = 115 players
+tracking rows scanned: 1,048,575  (across 333 games)
+plays scanned: 12,638
+plays without ball_snap marker: 32 of 12,638 (first frame used)
+plays without terminal marker:  36 of 12,638 (last frame used)
+
+players in tracking sample: 154 tracked, 33 of the 115 in_game players matched
+
+players in sample: 33
+players with a 40 time: 32 of 33
+draft years: 2023
+forty range: 4.35-4.75 s
+caveats: one partial season (2023 sample); restricted range (DBs only, 40 times as above); this is a diagnostic, not the paper's main evidence
+
+Correlations against the 40-yard time (pairwise complete):
+  Combine tracking top speed vs 40-yard time: r = -0.382213  N = 32  (n_sample = 33, n_with_forty = 32)
+  Game in-play max speed vs 40-yard time: r = -0.368381  N = 32  (n_sample = 33, n_with_forty = 32)
+  Game in-play p95 speed vs 40-yard time: r = -0.136326  N = 32  (n_sample = 33, n_with_forty = 32)
+  Game in-play p99 speed vs 40-yard time: r = -0.308080  N = 32  (n_sample = 33, n_with_forty = 32)
+
+Ceiling arithmetic (one-factor model):
+  r(a) = -0.382213  (Combine top speed vs forty, N = 32)
+  r(b) = -0.368381  (game in-play max speed vs forty, N = 32)
+  r(a) * r(b) = 0.140800  <- expected ceiling, a derived quantity, not a correlation
+
+Sensitivity (printed only, not a row in the CSV):
+  game all-frame max vs forty: r = -0.368251  N = 32
+  game in-play max vs in-play p99: r = 0.721187  N = 33
+
+Wrote /home/conormalone/.openclaw/workspace/BDB27/results/positive_control_diagnostic.csv
+Rows: 5
+Columns: pair,metric,r,n_players,n_sample,n_with_forty,forty_min,forty_max,draft_years,note
+Log written to /home/conormalone/.openclaw/workspace/BDB27/results/logs/04_positive_control_diagnostic.log

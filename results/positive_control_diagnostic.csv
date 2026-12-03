@@ -1,0 +1,6 @@
+pair,metric,r,n_players,n_sample,n_with_forty,forty_min,forty_max,draft_years,note
+combine_top_speed_vs_forty,pearson_r,-0.382213,32,33,32,4.350000,4.750000,2023,"Combine tracking top speed vs 40-yard time; 2023 partial-season sample; 40 times 4.35-4.75 s (restricted range); descriptive diagnostic, not a test"
+game_in_play_max_vs_forty,pearson_r,-0.368381,32,33,32,4.350000,4.750000,2023,"Game in-play max speed vs 40-yard time; 2023 partial-season sample; 40 times 4.35-4.75 s (restricted range); descriptive diagnostic, not a test"
+game_in_play_p95_vs_forty,pearson_r,-0.136326,32,33,32,4.350000,4.750000,2023,"Game in-play p95 speed vs 40-yard time; 2023 partial-season sample; 40 times 4.35-4.75 s (restricted range); descriptive diagnostic, not a test"
+game_in_play_p99_vs_forty,pearson_r,-0.308080,32,33,32,4.350000,4.750000,2023,"Game in-play p99 speed vs 40-yard time; 2023 partial-season sample; 40 times 4.35-4.75 s (restricted range); descriptive diagnostic, not a test"
+expected_ceiling_r_a_times_r_b,derived_ceiling,0.140800,32,33,32,4.350000,4.750000,2023,"derived: one-factor expected ceiling = r(a) * r(b), where r(a) is Combine top speed vs forty and r(b) is game in-play max speed vs forty; not a correlation"
