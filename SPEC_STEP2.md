@@ -47,8 +47,10 @@ Step 1 definition changes.
 | Player match | `derived/player_match_floor2.0.csv` | 122 rows, 115 `in_game` |
 | Position / height / weight | same match table | `position_player` ∈ {CB, S, DB-ambiguous} |
 
-The script must print these counts and assert they equal the committed values.
-A mismatch is a stop-and-report condition, not a silent adjustment.
+The script must print these counts, each with its denominator. **Ruling
+(Conor, 2026-12-03): "Remove any arbitrary limits that stops it from
+running."** A mismatch is printed and the run continues; it is reported, never
+a stop-and-report condition and never a silent adjustment.
 
 Python: `/home/conormalone/.openclaw/workspace/BDB27/.venv/bin/python`.
 
@@ -196,7 +198,14 @@ descriptive per ruling 3, whatever the numbers.
 
 Required quantity: **game top speed** = per-player 95th and 99th percentile of
 speed over in-play frames; correlate with **C4 top speed**; Pearson r with a
-95% player-bootstrap CI (2,000 resamples); STOP if r < ~0.3 or negative.
+95% player-bootstrap CI (2,000 resamples).
+
+**Ruling (Conor, 2026-12-03): "Remove any arbitrary limits that stops it from
+running."** The original `r < ~0.3 or negative → STOP` rule is **withdrawn**.
+The positive control is always computed and reported with `r`, its bootstrap
+CI and `N` players; the 0.3 bar is printed as a descriptive reference (with
+`r - 0.3`), never used as a control-flow branch. No value of `r` halts any
+cell, script or the project.
 
 The compute path must exist in code and run end-to-end on the full tracking.
 On this host the three tracked files are stubs/absent, so the main script must:
@@ -243,7 +252,7 @@ after printing every path tried and the columns found.
 | `notebooks/02_positive_control_laptop.ipynb` | self-contained Run All for Conor's laptop; 0 baked outputs; writes `results/positive_control_laptop.md`, `figures/positive_control.png` |
 | `results/reliability.csv` | one row per metric × band × split × estimator (schema below) |
 | `results/power.csv` | one row per Combine × game pair (schema below) |
-| `results/positive_control.md` | host status, paths tried, C4 coverage, laptop instructions and STOP rule |
+| `results/positive_control.md` | host status, paths tried, C4 coverage, laptop instructions and the descriptive (ungated) control ruling |
 | `figures/reliability_ceiling.png` | reliability by metric×band with N, and ceiling grid |
 | `derived/combine_top_speed.csv` | nfl_id, top_speed, n_attempts, height, weight |
 | `derived/combine_attempt_top_speed.csv` | nfl_id, event_id, attempt, drill_name, top_speed, n_frames, t_first |
@@ -280,8 +289,10 @@ All aggregates only. No raw rows in results or chat.
 - Cells ordered so Run All works; no variable used before definition; no
   reliance on a previous run's state; deterministic seeds (20261203).
 - The notebook writes `results/positive_control_laptop.md` (r per percentile,
-  CI, N players, frames, verdict) and `figures/positive_control.png`
-  (scatter C4 vs game p95 and p99), then prints the verdict and the STOP rule.
+  CI, N players, frames, descriptive label) and `figures/positive_control.png`
+  (scatter C4 vs game p95 and p99), then prints `r`/CI/`N` for p95 and p99
+  with the 0.3 reference bar and `r - 0.3` as a descriptive comparison. It
+  never prints a STOP verdict and never raises on a low `r`.
 - Chunked reading (`pandas.read_csv(..., chunksize=...)` or column-selected
   DuckDB) so 22.6M frames do not exhaust a laptop's RAM. Never load all three
   seasons at once if memory is tight.
@@ -339,14 +350,23 @@ All aggregates only. No raw rows in results or chat.
 
 ## 8. STOP conditions
 
-- Counts do not reconcile to 1,463 / 58,664 / 115 → stop and report; do not
-  adjust a filter to make them fit.
+**Ruling (Conor, 2026-12-03): "Remove any arbitrary limits that stops it from
+running."** There are no statistical stop conditions. Counts, coverage, `N`,
+reliability and the positive-control `r` are printed with their denominators
+and the run carries on. A low value yields a descriptive label and a wide
+interval, not a halt.
+
+The only legitimate failures are:
+
+- a required input file cannot be found → name every path tried and what to
+  set, then raise;
+- a required input file is unreadable → print the path, then raise;
+- a required column is missing → print the columns found, then raise.
+
 - C4 top speed cannot be built from `combine_tracking.csv` (missing required
-  columns or unreadable) → stop and report, naming the columns found.
-- The positive control, once run on Conor's laptop, gives r < ~0.3 or negative
-  → STOP the whole project at Step 2, report the value, and do not start
-  Step 3. (On this host the control is not computable, so this cannot trigger
-  here; the notebook must print the rule.)
+  columns or unreadable) is one of the legitimate failures above.
+- Counts that differ from 1,463 / 58,664 / 115 are printed with both numbers
+  and the run continues; they are never adjusted silently.
 - Any temptation to substitute a proxy for the full-tracking positive control
   → do not. Ruling 1 is explicit.
 
