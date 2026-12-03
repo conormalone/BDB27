@@ -27,7 +27,7 @@ First, the join is fine. Three things say so. 115 of 122 players matched, draft 
 
 Second, each measure is only moderately tied to the external yardstick. Against the 40-yard dash time, Combine tracking top speed correlates about −0.38, and game max speed about −0.37. Faster players show up as faster in both sets, but neither measure is close to a clean read on 40 time.
 
-Third, the ceiling follows. If two measures share only a common 40-time factor and their own specifics are independent, the most they can correlate is the product of their validities: 0.38 × 0.37 ≈ 0.14. The observed p99 is 0.134. That is the arithmetic, and it is why a near-zero control is the expected outcome rather than a surprise. The conclusion is about the speed measures only: these two sources do not share much straight-line top speed. Call this an expected ceiling under a one-factor model, not a hard bound.
+Third, the ceiling follows. If two measures share only a common 40-time factor and their own specifics are independent, the most they can correlate is the product of their validities: 0.38 × 0.37 ≈ 0.14. The observed p99 is 0.134. That is why a near-zero control is expected, not a surprise. The conclusion is about the speed measures only: these two sources do not share much straight-line top speed. Call this an expected ceiling under a one-factor model, not a hard bound.
 
 The 40-time numbers come from `positive_control_diagnostic.csv`, produced by `code/04_positive_control_diagnostic.py`. They carry real caveats: 2023 sample only, 33 players matched in that sample, 32 of them with a 40 time (56119 has none), and 40 times bunched between 4.35 and 4.75 s. One partial season, a narrow range. Treat it as a diagnostic, not as the paper's main evidence.
 
@@ -35,13 +35,13 @@ Do not confuse this validity ceiling (0.14) with the reliability ceiling `sqrt(r
 
 ## What it rules out and what it does not
 
-It rules out a broken join, or a unit or scale error between the two tracking sources. Plausible game speeds together with a near-zero correlation is not a picture a mis-join produces. It also rules out using game top speed as a stand-in for Combine speed ability in this dataset.
+It rules out a broken join, or a unit or scale error between the two tracking sources. Plausible game speeds together with a near-zero correlation is not a picture a mis-join produces. It also rules out game top speed as a stand-in for Combine speed.
 
-That is a claim about speed, not about turning. The statistic never conditioned on a turn, so the control says nothing about turning ability or any angle band.
+That is a claim about speed, not turning: the statistic never conditioned on a turn.
 
-It does not rule out that other Combine metrics predict game turning. This control is a single pair, and no turn-level control exists yet.
+It does not rule out that other Combine metrics predict game turning; this control is a single pair.
 
-Nor does it mean nothing in the transfer question is estimable. C4 is the one reliable Combine metric, at 0.873 in `reliability.csv`, and it does have estimable reliability ceilings against G1 in two bands (90–120° and 120–180°) and against G5, printed in `power.csv` as 0.632 and 0.669. No C4–G1 association was computed here. That work is Step 5 and out of scope for this write-up.
+Nor does it mean nothing in the transfer question is estimable. C4 is the one reliable Combine metric, at 0.873 in `reliability.csv`, and it does have estimable reliability ceilings against G1 in two bands (90–120° and 120–180°) and against G5, printed in `power.csv` as 0.632 (N=105), 0.552 (N=108) and 0.669 (N=115). No C4–G1 association was computed here. That work is Step 5 and out of scope for this write-up.
 
 It also says nothing about players beyond these 115.
 
@@ -49,7 +49,7 @@ It also says nothing about players beyond these 115.
 
 The supply claim stands on its own. Combine defensive backs spend 2.19% of their turns in the 30–60° band (32 of 1,463), against 13.26% of game defensive-back turns (7,777 of 58,664). That is a 6.06× ratio. Sources: `00_audit.md` for the counts, and `floor2_rebuild_checks.md` for the rebuild cross-check, which reproduces the same split.
 
-The player-level transfer link is not identifiable here. Combine C1 reliability is −0.191 and C3 is −0.161; both are at or below zero, so `power.csv` sets their ceiling to NA. Combine C2 and game G4 are degenerate. Those cells cannot be estimated with these measures at this sample size. Not estimable is not the same as a null result, and the entry should say so.
+At 2–5 turns per player the between-player variance in C1 and C3 retention is not detectable: tau2 truncates at 0.000 for C1, C2 and C3 (`combine_shrinkage_summary.csv`). C1's split-half is −1.366 [−3.301, −0.993] (24 players, 112 turns): not a reliability, since a reliability cannot be negative, but a diagnostic that the halves are not parallel forms, because 23 of 24 players turn both ways and positive residuals average −0.389 against −0.102. C3 is −0.114 [−0.490, 0.334] (59 players, 133 turns). The limit is turns per player, not the drills, and this is not evidence they fail to measure turning. C2 is degenerate (27 of 28 at 0.0 s, 96.4%). C4 is the only reliable Combine metric.
 
 Game-side reliability is thin in the bands that matter. G1 is reliable only in 90–120° (0.457) and 120–180° (0.349), and G5 sits at 0.512. G1 in 30–60° is −0.109 and in 60–90° is −0.048. Source: the per-band table in `step3_primary_metrics.md`.
 
@@ -65,6 +65,6 @@ A weak control here cannot be read as evidence about turning. The statistic is a
 
 An angle-specific control would be a different statistic with a new definition. It is not computed here. If it is ever wanted, it would have to be pre-specified before use; it is optional future work, not a rescue for this result.
 
-The laptop artefact lists each tracking file twice: once in the data directory, once in `data/raw`. The same three files appear in both, so frames per player are doubled (median 52,946). This does not change r, because a percentile or a maximum taken over duplicated frames is the same value. Worth stating; not worth overstating.
+The laptop artefact lists each tracking file twice: once in the data directory, once in `data/raw`. The same three files appear in both, so frames per player are doubled (median 52,946). That does not change r: a percentile over duplicated frames is the same value. Worth stating, not overstating.
 
 No models were run. Nothing here is a mixed model, a transfer matrix, or an incremental-value estimate. This is a control, a diagnostic, and a supply count — nothing more.

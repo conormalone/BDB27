@@ -1,0 +1,4 @@
+metric,n_players,n_players_k_ge2,sigma2_within,tau2_between_raw,tau2_between,truncated,mu,var_between_obs,mean_inv_k,k_min,k_median,k_mean,k_max,n_k1,lambda_min,lambda_median,lambda_max,lambda_mean,n_lambda_denom_zero,n_distinct_raw,degenerate,notes
+C1,24,24,0.420647,-0.059149,0.000000,True,-0.149521,0.046326,0.250744,3,4.000000,4.666667,10,0,0.000000,0.000000,0.000000,0.000000,0,24,False,diagnostic only; Step 4 uses the raw metric from metrics.md
+C2,28,23,0.024596,-0.013160,0.000000,True,-0.001786,0.000089,0.538690,1,2.000000,2.178571,4,5,0.000000,0.000000,0.000000,0.000000,0,2,True,diagnostic only; Step 4 uses the raw metric from metrics.md
+C3,71,59,0.292483,-0.022582,0.000000,True,0.230331,0.146316,0.577465,1,2.000000,1.873239,3,12,0.000000,0.000000,0.000000,0.000000,0,71,False,diagnostic only; Step 4 uses the raw metric from metrics.md

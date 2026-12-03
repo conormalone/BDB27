@@ -1,0 +1,10 @@
+==============================================================================
+Step 4 — finalise mixed-model table (assembly only)
+==============================================================================
+Raw fits: 63 rows (27 secondary)
+tau2_between (truncated / raw): C1 0.000 / -0.059149; C2 0.000 / -0.013160; C3 0.000 / -0.022582
+Base cells: 36; secondary rows folded in: 27; secondary rows dropped: 27
+C4_top_speed rows: 9; every non-disattenuated field equals the raw base row
+C1/C2/C3 slopes replaced with NA and notes prefixed NOT INTERPRETABLE
+Wrote results/mixed_models.csv: 36 rows (expected 36 from 36 base cells)
+Wrote results/step4_readout.md

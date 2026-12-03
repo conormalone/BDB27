@@ -1,0 +1,97 @@
+Step 4 mixed models — SPEC_STEP4.md Part B
+seed 20261203; per-fit cap 120s; bootstrap 200 player resamples; per-model bootstrap budget 900s; 3 concurrent fits; bootstrap refits use method=powell (structure and z-scores unchanged)
+generated 2026-12-03 18:21:29 (Europe/Dublin)
+Inputs:
+  game turns (valid): 58,664 rows / 115 players / 858 game ids
+  Combine turns: 1,463 rows / 122 players
+  player match: 122 rows; in_game True 115
+  game player metrics: 458 rows; bands ['A', 'B', 'C', 'D']
+  Combine top speed: 115 players
+Pooled OLS on all Combine turns: log(apex_retention) ~ 1 + entry_speed + abs_turn_angle
+  n = 1,463; coefficients = [1.906153, -0.123159, -0.017648]
+  C1: 112 Combine turns / 24 players; matched (in_game, non-missing) N=22; raw mean -0.153188, sd(ddof=0) 0.218838
+  C3: 133 Combine turns / 71 players; matched (in_game, non-missing) N=67; raw mean 0.231573, sd(ddof=0) 0.373059
+  C4_top_speed: 115 matched players; raw mean 10.776714, sd(ddof=0) 0.699472
+Combine reliability used: C1=-1.365628, C3=-0.114297, C4_top_speed=0.873061
+pos: CB/S from player_match.position_player; 101 of 58,664 valid turn rows (5 DB-ambiguous players) set missing and dropped
+band: A [30,60) 7,777; B [60,90) 13,077; C [90,120) 13,016; D [120,180) 19,581; >180 5,213; outside 0
+
+=== C1: matched N=22 (Combine 24 players, 112 turns)
+
+--- C1 G1: 12,047 turn rows / 22 players / bands ['A', 'B', 'C', 'D']
+    band A: eligible players 18; 4/22 matched players excluded (fewer than 10 valid turns)
+    band B: eligible players 21; 1/22 matched players excluded (fewer than 10 valid turns)
+    band C: eligible players 21; 1/22 matched players excluded (fewer than 10 valid turns)
+    band D: eligible players 22; 0/22 matched players excluded (fewer than 10 valid turns)
+  C1 G1 attempt full: elapsed 7.5s, status=ok, converged=True, outcome=OK (used)
+  C1 G1 bootstrap: launched 200/200, estimable 198, budget-skipped 0, elapsed 737.8s; failures {'extract: ValueError': 2}
+  C1 G1 bootstrap SHORTFALL: 198/200 estimable (structure=full; budget 900s, per-refit cap 120s)
+
+--- C1 G5: 13,178 turn rows / 22 players / bands ['A', 'B', 'C', 'D', '>180']
+    band A: eligible players 22; no >=10 rule (G5)
+    band B: eligible players 22; no >=10 rule (G5)
+    band C: eligible players 22; no >=10 rule (G5)
+    band D: eligible players 22; no >=10 rule (G5)
+  C1 G5 attempt full: elapsed 12.0s, status=ok, converged=False, outcome=not converged
+  C1 G5 attempt no_random_slope: elapsed 6.7s, status=ok, converged=True, outcome=OK (used)
+  C1 G5 bootstrap: launched 200/200, estimable 200, budget-skipped 0, elapsed 405.0s; failures none
+  C1 G2 A: N=18, turns=1781, rank=3, coef=0.258582
+  C1 G2 B: N=21, turns=3032, rank=3, coef=0.654318
+  C1 G2 C: N=21, turns=3014, rank=3, coef=-0.309183
+  C1 G2 D: N=22, turns=4220, rank=3, coef=-0.264007
+
+=== C3: matched N=67 (Combine 71 players, 133 turns)
+
+--- C3 G1: 28,478 turn rows / 61 players / bands ['A', 'B', 'C', 'D']
+    band A: eligible players 53; 14/67 matched players excluded (fewer than 10 valid turns)
+    band B: eligible players 57; 10/67 matched players excluded (fewer than 10 valid turns)
+    band C: eligible players 59; 8/67 matched players excluded (fewer than 10 valid turns)
+    band D: eligible players 60; 7/67 matched players excluded (fewer than 10 valid turns)
+  C3 G1 attempt full: elapsed 25.7s, status=ok, converged=True, outcome=OK (used)
+  C3 G1 bootstrap: launched 91/200, estimable 91, budget-skipped 109, elapsed 914.5s; failures none
+  C3 G1 bootstrap SHORTFALL: 91/200 estimable (structure=full; budget 900s, per-refit cap 120s)
+
+--- C3 G5: 31,355 turn rows / 63 players / bands ['A', 'B', 'C', 'D', '>180']
+    band A: eligible players 62; no >=10 rule (G5)
+    band B: eligible players 63; no >=10 rule (G5)
+    band C: eligible players 63; no >=10 rule (G5)
+    band D: eligible players 63; no >=10 rule (G5)
+  C3 G5 attempt full: elapsed 8.6s, status=ok, converged=True, outcome=OK (used)
+  C3 G5 bootstrap: launched 95/200, estimable 95, budget-skipped 105, elapsed 920.2s; failures none
+  C3 G5 bootstrap SHORTFALL: 95/200 estimable (structure=full; budget 900s, per-refit cap 120s)
+  C3 G2 A: N=53, turns=4129, rank=3, coef=-0.007729
+  C3 G2 B: N=57, turns=6972, rank=3, coef=0.657224
+  C3 G2 C: N=59, turns=7001, rank=3, coef=-0.136538
+  C3 G2 D: N=60, turns=10376, rank=3, coef=-1.032144
+
+=== C4_top_speed: matched N=115 (Combine 115 players, 0 turns)
+
+--- C4_top_speed G1: 53,180 turn rows / 108 players / bands ['A', 'B', 'C', 'D']
+    band A: eligible players 95; 20/115 matched players excluded (fewer than 10 valid turns)
+    band B: eligible players 103; 12/115 matched players excluded (fewer than 10 valid turns)
+    band C: eligible players 105; 10/115 matched players excluded (fewer than 10 valid turns)
+    band D: eligible players 107; 8/115 matched players excluded (fewer than 10 valid turns)
+  C4_top_speed G1 attempt full: elapsed 64.6s, status=ok, converged=False, outcome=not converged
+  C4_top_speed G1 attempt no_random_slope: elapsed 14.4s, status=ok, converged=True, outcome=OK (used)
+  C4_top_speed G1 bootstrap: launched 121/200, estimable 121, budget-skipped 79, elapsed 916.4s; failures none
+  C4_top_speed G1 bootstrap SHORTFALL: 121/200 estimable (structure=no_random_slope; budget 900s, per-refit cap 120s)
+
+--- C4_top_speed G5: 58,563 turn rows / 110 players / bands ['A', 'B', 'C', 'D', '>180']
+    band A: eligible players 109; no >=10 rule (G5)
+    band B: eligible players 110; no >=10 rule (G5)
+    band C: eligible players 110; no >=10 rule (G5)
+    band D: eligible players 110; no >=10 rule (G5)
+  C4_top_speed G5 attempt full: elapsed 14.6s, status=ok, converged=True, outcome=OK (used)
+  C4_top_speed G5 bootstrap: launched 54/200, estimable 54, budget-skipped 146, elapsed 923.1s; failures none
+  C4_top_speed G5 bootstrap SHORTFALL: 54/200 estimable (structure=full; budget 900s, per-refit cap 120s)
+  C4_top_speed G2 A: N=95, turns=7685, rank=3, coef=-0.332648
+  C4_top_speed G2 B: N=103, turns=13006, rank=3, coef=-0.622167
+  C4_top_speed G2 C: N=105, turns=12961, rank=3, coef=0.019623
+  C4_top_speed G2 D: N=107, turns=19528, rank=3, coef=0.490299
+
+Wrote /home/conormalone/.openclaw/workspace/BDB27/results/mixed_models.csv (63 rows)
+Wrote /home/conormalone/.openclaw/workspace/BDB27/results/step4_readout.md
+
+Rows: 63 total; 9 with NA estimate; 27 secondary rows
+Runtime: 4973.0s
+DONE

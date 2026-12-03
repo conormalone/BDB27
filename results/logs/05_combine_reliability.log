@@ -1,0 +1,58 @@
+==============================================================================
+Step 2 — corrected Combine-side reliability (random halves + EB)
+==============================================================================
+Split seeds 20261203+r for r=0..199; bootstrap seeds 20261203+100000+b for b=0..1999.
+No gates: every count is printed with its denominator.
+Inputs:
+  Combine turns combine_turns_floor2.0.parquet: 1,463 rows / 122 players
+  player match: 122 rows; in_game True 115
+  game player metrics: 458 rows / bands ['A', 'B', 'C', 'D']
+  old reliability rows: 35; old power rows: 52
+Pooled OLS on all Combine turns: log(apex_retention) ~ 1 + entry_speed + abs_turn_angle
+  n = 1,463; coefficients = [1.906153, -0.123159, -0.017648]
+  residual mean 1.276e-14; sd (ddof=1) 0.561229
+
+C1: turns 112, players 24, estimable 24, k1 0
+  k dist: {3: 11, 4: 3, 5: 4, 6: 2, 7: 1, 8: 1, 10: 2}
+  splits with finite SB: 200/200; mean r -0.392739; point SB -1.365628
+  bootstrap finite: 2000/2000; 95% CI [-3.301160, -0.992784]
+  degeneracy: False (not degenerate)
+
+Shrinkage C1: mu -0.149521; sigma2_within 0.420647; tau2_raw -0.059149; tau2 0.0; truncated True; lambda median 0.0
+C2: 70 short-shuttle turns before the null drop; 9 null regains dropped; 61 used / 28 players
+
+C2: turns 61, players 28, estimable 23, k1 5
+  k dist: {1: 5, 2: 16, 3: 4, 4: 3}
+  splits with finite SB: 110/200; mean r -0.045455; point SB -0.095238
+  bootstrap finite: 826/2000; 95% CI [-0.329912, -0.095238]
+  degeneracy: True (degenerate: 27/28 players at 0.0 s (96.4%), distinct values 2 (all but at most one player share one value); raw SB mean -0.095238 from 110/200 finite splits; raw bootstrap 95% CI [-0.330, -0.095])
+
+Shrinkage C2: mu -0.001786; sigma2_within 0.024596; tau2_raw -0.01316; tau2 0.0; truncated True; lambda median 0.0
+
+C3: turns 133, players 71, estimable 59, k1 12
+  k dist: {1: 12, 2: 56, 3: 3}
+  splits with finite SB: 200/200; mean r -0.053606; point SB -0.114297
+  bootstrap finite: 2000/2000; 95% CI [-0.490464, 0.333649]
+  degeneracy: False (not degenerate)
+
+Shrinkage C3: mu 0.230331; sigma2_within 0.292483; tau2_raw -0.022582; tau2 0.0; truncated True; lambda median 0.0
+
+Wrote results/reliability_combine_random_halves.csv (3 rows)
+Wrote results/combine_shrinkage_players.csv (123 rows)
+Wrote results/combine_shrinkage_summary.csv (3 rows)
+
+Regenerating results/reliability.csv:
+  old rows: 35; game rows kept: 26; C4 rows kept: 3
+  assertion: 26/26 game rows byte-identical to committed results/reliability.csv (compared exact line text)
+  new file rows: 32 (header excluded)
+
+Power: C4 cells reuse the committed n_players (C4 reliability and all game rows are unchanged); C1-C3 N is recomputed pairwise-complete.
+
+Wrote results/power.csv (52 rows); column order and key grid identical to the committed file
+
+Corrected Combine reliability:
+  C1: -1.365628 [-3.301160, -0.992784], N=24/24, turns 112, k median 4
+  C2: NA (degenerate); raw SB mean 110/200 finite splits, N=23/28, turns 61
+  C3: -0.114297 [-0.490464, 0.333649], N=59/71, turns 133, k median 2
+Regenerated figures/reliability_ceiling.png from corrected values
+Wrote results/step2_combine_reliability.md

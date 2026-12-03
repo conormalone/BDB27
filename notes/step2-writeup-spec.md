@@ -7,6 +7,15 @@ that is not in a file listed in the evidence map below. No new modelling.
 **Trigger:** Conor, 2026-12-03 14:34: "Show me the write up." The document did
 not exist; this cycle produces it.
 
+**REVISION 2026-12-03 (PM, per `SPEC_STEP4.md` Part C).** The requirement in §2.5
+and closing sentence 3 to state that "the player-level transfer link is not
+identifiable here" is **withdrawn**. That claim rested on the invalid
+direction-split Combine reliability, not on parallel forms. `notes/step2-writeup.md`
+and this spec must report the corrected random-halves reliabilities (with N and
+CIs), C2's degenerate status, and one plain sentence on whether C1/C3 carry a
+stable player signal. No sentence asserting blanket non-identifiability may
+survive. Everything else in this spec stands.
+
 **Audience:** Conor, reading on a phone. Plain prose, short sentences, no
 marketing, no em-dash-heavy journalese. 900–1,300 words.
 
