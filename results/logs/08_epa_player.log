@@ -1,0 +1,69 @@
+BDB27 per-player EPA - stage 1b
+turn table: /mnt/project_data/conor_downloads/bdb27_interim/full_run_20261111/bdb27_full_db_turns.parquet
+  rows 58,665  valid game turns 58,664  players 115  sha256 f2e7cd01db214b7d88ab3f029876fe0fe7ced1530d2f014b9ad55b1b2dfb8e04
+  provenance: FULL
+panel: 46,954 pass player-plays, 34,392 plays, 115 players
+fitting band models (A)...
+running per-player contrasts and meta-analysis (B)...
+variance components, reliability and shrinkage (C)...
+
+pooled vs player-FE (7-band)
+    band     pooled   se_play  player_fe    se_two    ci_low   ci_high
+    none      0.000     0.000      0.000     0.000     0.000     0.000
+   30-45      0.172     0.080      0.170     0.082     0.009     0.332
+   45-60      0.103     0.046      0.102     0.044     0.015     0.188
+   60-90      0.172     0.026      0.167     0.025     0.118     0.216
+  90-120      0.210     0.023      0.204     0.019     0.167     0.242
+ 120-150      0.086     0.024      0.080     0.027     0.028     0.133
+ 150-180     -0.009     0.029     -0.016     0.031    -0.076     0.045
+    >180      0.134     0.035      0.129     0.037     0.057     0.202
+
+reproduction check (spec section 4)
+match: panel rows measured 46954 expected 46954
+match: panel plays measured 34392 expected 34392
+match: panel players measured 115 expected 115
+match: plays/player median measured 280.0 expected 280
+MISMATCH: plays/player p10 measured 39.800000000000004 expected 40
+MISMATCH: plays/player p90 measured 1090.8000000000009 expected 1091
+match: plays/player min measured 6 expected 6
+match: plays/player max measured 1505 expected 1505
+match: players >=20 plays measured 109 expected 109
+match: players >=75 plays measured 92 expected 92
+match: band none player-plays measured 18314 expected 18314
+match: band 30-45 player-plays measured 472 expected 472
+match: band 45-60 player-plays measured 1372 expected 1372
+match: band 60-90 player-plays measured 5346 expected 5346
+match: band 90-120 player-plays measured 7071 expected 7071
+match: band 120-150 player-plays measured 6716 expected 6716
+match: band 150-180 player-plays measured 4630 expected 4630
+match: band >180 player-plays measured 3033 expected 3033
+match: band 30-45 players measured 85 expected 85
+match: band 45-60 players measured 105 expected 105
+match: band 30-60 players measured 106 expected 106
+match: pooled mean none measured -0.138 expected -0.138
+match: pooled mean 30-45 measured 0.034 expected 0.034
+match: pooled mean 45-60 measured -0.035 expected -0.035
+match: pooled mean 60-90 measured 0.034 expected 0.034
+match: pooled mean 90-120 measured 0.072 expected 0.072
+match: pooled mean 120-150 measured -0.052 expected -0.052
+match: pooled mean 150-180 measured -0.147 expected -0.147
+match: pooled mean >180 measured -0.004 expected -0.004
+match: EPA SD measured 1.653 expected 1.653
+match: median within-player SD measured 1.639 expected 1.639
+match: between-player SD measured 0.207 expected 0.207
+MISMATCH: split-half mean EPA r measured 0.207 (sd 0.152, min -0.193, max 0.586, 200 repeats, n 115) expected 0.234 +/- 0.02
+measured rows-per-play: share with 1 DB row 0.6813; multi-row plays 10,960; multi-row EPA-constant share 1.0000
+
+artefacts written:
+  outputs/epa_player/panel_summary.csv
+  outputs/epa_player/band_effects.csv
+  outputs/epa_player/meta_analysis.csv
+  outputs/epa_player/variance_components.csv
+  outputs/epa_player/reliability_epa_player.csv
+  outputs/epa_player/player_band_contrasts.csv
+  outputs/epa_player/fig_epa_player.png
+  outputs/epa_player/fig_epa_player.csv
+  outputs/epa_player/manifest.json
+  results/epa_player_readout.md
+
+done
