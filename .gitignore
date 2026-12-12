@@ -7,6 +7,9 @@ outputs/
 derived/*.parquet
 results/logs/*.tmp
 
+# scratch run directories
+bdb27_run/
+
 # generated figures and tables
 figures/
 
@@ -16,6 +19,7 @@ __pycache__/
 .venv/
 *.egg-info/
 .ipynb_checkpoints/
+.pytest_cache/
 
 # os
 .DS_Store
